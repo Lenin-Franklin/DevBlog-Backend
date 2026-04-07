@@ -3,6 +3,7 @@
 #include "repositories/PostRepository.h"
 #include "repositories/UserRepository.h"
 #include "services/PostService.h"
+#include "handlers/PostHandler.h"
 
 int main() {
 
@@ -26,4 +27,10 @@ int main() {
 	for (auto& post : posts) {
 		std::cout << post.title << " by " << post.username << std::endl;
 	}
+
+	PostHandler handler(service);
+
+	std::string res = handler.getAllPosts();
+
+	std::cout << res << std::endl;
 }
