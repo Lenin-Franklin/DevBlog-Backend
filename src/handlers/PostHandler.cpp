@@ -1,21 +1,24 @@
 #include "PostHandler.h"
 #include <sstream>
+#include "../utils/Json.h"
 
 PostHandler::PostHandler(PostService& service) :service(service) {}
 
 std::string PostHandler::createPost(const std::string& requestBody) {
 
-	Post post{ 0,"Parsed Title","Parsed Content",1,"" };
+	auto parsed = parsePost(requestBody);
+
+	Post post{ 0,parsed.title,parsed.content,parsed.user_id,"" };
 
 	bool success = service.createPost(post);
-	
+
 	if (success) {
 
-		return "{\"status\": \"success\" }";
+		return "{ \"status\": \"success\", \"message\": \"Post created\" }";
 	}
 	else {
 
-		return "{\"status\": \"error\" }";
+		return "{ \"status\": \"error\", \"message\": \"Invalid data\" }";
 	}
 }
 
