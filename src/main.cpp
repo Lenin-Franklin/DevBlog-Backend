@@ -1,27 +1,29 @@
 #include <iostream>
 #include "database/Database.h"
+#include "repositories/PostRepository.h"
+#include "repositories/UserRepository.h"
+#include "services/PostService.h"
 
 int main() {
 
 	Database db("dbname=social_backend user=postgres password=Jojo1308%! host=localhost port=5432");
 
-	if (!db.connect()) {
+	db.connect();
 
-		return 1;
+	UserRepository userRepo(db);
+	PostRepository postRepo(db);
+	PostService service(postRepo, userRepo);
+
+	// Create post
+	Post p{ 0, "Service Test", "Content", 1, "" };
+
+	bool ok = service.createPost(p);
+	std::cout << "Created: " << ok << std::endl;
+
+	// Fetch posts
+	auto posts = service.getAllPosts();
+
+	for (auto& post : posts) {
+		std::cout << post.title << " by " << post.username << std::endl;
 	}
-
-	auto rows = db.executeQuery("SELECT * FROM users");
-
-	for (const auto& row : rows) {
-
-		for(const auto& col:row){
-
-			std::cout << col << " | ";
-
-		}
-
-		std::cout << std::endl;
-	}
-
-	return 0;
 }

@@ -6,7 +6,7 @@ bool PostRepository::createPost(const Post& post) {
 
 	std::string query = "INSERT INTO posts (title,content,user_id) VALUES ('" +
 		post.title + "', '" +
-		post.content + "', '" +
+		post.content + "', " +
 		std::to_string(post.user_id) + ");";
 
 	return db.executeNonQuery(query);
