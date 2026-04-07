@@ -4,6 +4,7 @@
 #include "repositories/UserRepository.h"
 #include "services/PostService.h"
 #include "handlers/PostHandler.h"
+#include "router/Router.h"
 
 int main() {
 
@@ -33,4 +34,14 @@ int main() {
 	std::string res = handler.getAllPosts();
 
 	std::cout << res << std::endl;
+
+	
+	Router router(handler);
+
+	// Simulate requests
+	std::cout << router.route("GET", "/posts", "") << std::endl;
+
+	std::cout << router.route("POST", "/posts", "{}") << std::endl;
+
+	std::cout << router.route("GET", "/users/1/posts", "") << std::endl;
 }

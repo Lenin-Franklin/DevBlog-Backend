@@ -15,7 +15,7 @@ file(GLOB_RECURSE SOURCES
     src/*.cpp
 )
 
-add_executable(DevBlogBackend ${SOURCES} "src/database/Database.cpp" "src/repositories/UserRepository.h" "src/repositories/UserRepository.cpp" "src/repositories/PostRepository.h" "src/repositories/PostRepository.cpp" "src/services/PostService.h" "src/services/PostService.cpp" "src/handlers/PostHandler.h" "src/handlers/PostHandler.cpp")
+add_executable(DevBlogBackend ${SOURCES} "src/database/Database.cpp" "src/repositories/UserRepository.h" "src/repositories/UserRepository.cpp" "src/repositories/PostRepository.h" "src/repositories/PostRepository.cpp" "src/services/PostService.h" "src/services/PostService.cpp" "src/handlers/PostHandler.h" "src/handlers/PostHandler.cpp" "src/router/Router.h" "src/router/Router.cpp")
 
 # 🔥 LINK LIBPQ
 target_link_libraries(DevBlogBackend libpq)
