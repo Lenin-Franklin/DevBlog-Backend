@@ -5,8 +5,17 @@ set(CMAKE_CXX_STANDARD 17)
 
 include_directories(src)
 
+# 🔥 ADD THIS (PostgreSQL include)
+include_directories("C:/Program Files/PostgreSQL/18/include")
+
+# 🔥 ADD THIS (PostgreSQL lib)
+link_directories("C:/Program Files/PostgreSQL/18/lib")
+
 file(GLOB_RECURSE SOURCES
     src/*.cpp
 )
 
-add_executable(DevBlogBackend ${SOURCES} "src/models/PostWithUser.h")
+add_executable(DevBlogBackend ${SOURCES} "src/database/Database.cpp")
+
+# 🔥 LINK LIBPQ
+target_link_libraries(DevBlogBackend libpq)

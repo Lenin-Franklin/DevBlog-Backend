@@ -1,12 +1,27 @@
 #include <iostream>
-#include "models/Post.h"
-#include  "models/User.h"
+#include "database/Database.h"
 
 int main() {
 
-	User u{ 1,"Alice","alice@test.com","2025-01-01"};
+	Database db("dbname=social_backend user=postgres password=Jojo1308%! host=localhost port=5432");
 
-	Post p{ 1,"Title","Content",1,"2025 - 03 - 01"};
+	if (!db.connect()) {
+
+		return 1;
+	}
+
+	auto rows = db.executeQuery("SELECT * FROM users");
+
+	for (const auto& row : rows) {
+
+		for(const auto& col:row){
+
+			std::cout << col << " | ";
+
+		}
+
+		std::cout << std::endl;
+	}
 
 	return 0;
 }
